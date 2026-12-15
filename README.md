@@ -1,6 +1,8 @@
 # StudentSpend — Personal Expense Tracker for Students
 
-StudentSpend is a responsive student finance dashboard built with React. It keeps transactions, budgets, and savings goals in the browser with LocalStorage, so your entries remain after a refresh without requiring an account or backend.
+StudentSpend is a responsive student finance dashboard built with React. It keeps transactions, budgets, and savings goals in the browser with LocalStorage, so your entries remain after a refresh without requiring an account or backend. Framer Motion provides short, reduced-motion-aware transitions between screens and for key interface changes.
+
+The project uses React, JavaScript, HTML, CSS, Vite, Chart.js, Framer Motion, and LocalStorage.
 
 ## Run in VS Code
 

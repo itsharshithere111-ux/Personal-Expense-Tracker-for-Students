@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Menu, Moon, Plus, Sun } from "lucide-react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import Sidebar from "./components/Sidebar.jsx";
 import TransactionForm from "./components/TransactionForm.jsx";
 import Analytics from "./pages/Analytics.jsx";
@@ -69,20 +70,35 @@ export default function App() {
   const title = pageTitles[activePage];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="app-shell">
       <Sidebar activePage={activePage} onNavigate={navigate} open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
       <main className="main-area">
         <header className="topbar"><div className="topbar-left"><button className="icon-button menu-button" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation"><Menu size={21} /></button><span className="breadcrumb-muted">Workspace</span><span className="breadcrumb-separator">/</span><strong>{title[0]}</strong></div><div className="topbar-right"><span className="today-date">{new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</span><button className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button><button className="button button-primary topbar-add" onClick={openNewTransaction}><Plus size={17} /><span>Add new</span></button></div></header>
         <div className="main-scroll">
-          {activePage === "dashboard" && <Dashboard transactions={data.transactions} budgets={budgets} onAdd={openNewTransaction} onNavigate={navigate} />}
-          {activePage === "transactions" && <Transactions transactions={data.transactions} onAdd={openNewTransaction} onEdit={openEditTransaction} onDelete={deleteTransaction} onExport={exportCSV} />}
-          {activePage === "budgets" && <Budgets transactions={data.transactions} budgets={budgets} onSave={(next) => { setData((current) => ({ ...current, budgets: next })); setToast("Budget settings saved"); }} />}
-          {activePage === "analytics" && <Analytics transactions={data.transactions} budgets={budgets} />}
-          {activePage === "goals" && <Goals goals={data.goals} onAdd={(goal) => { setData((current) => ({ ...current, goals: [...current.goals, goal] })); setToast("Savings goal created"); }} onContribute={(id, amount) => { setData((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, saved: goal.saved + amount } : goal) })); setToast("Savings contribution added"); }} onDelete={(goal) => { if (window.confirm(`Delete the “${goal.name}” savings goal?`)) { setData((current) => ({ ...current, goals: current.goals.filter((item) => item.id !== goal.id) })); setToast("Savings goal deleted"); } }} />}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activePage}
+              className="page-transition"
+              initial={{ opacity: 0, y: 7 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activePage === "dashboard" && <Dashboard transactions={data.transactions} budgets={budgets} onAdd={openNewTransaction} onNavigate={navigate} />}
+              {activePage === "transactions" && <Transactions transactions={data.transactions} onAdd={openNewTransaction} onEdit={openEditTransaction} onDelete={deleteTransaction} onExport={exportCSV} />}
+              {activePage === "budgets" && <Budgets transactions={data.transactions} budgets={budgets} onSave={(next) => { setData((current) => ({ ...current, budgets: next })); setToast("Budget settings saved"); }} />}
+              {activePage === "analytics" && <Analytics transactions={data.transactions} budgets={budgets} />}
+              {activePage === "goals" && <Goals goals={data.goals} onAdd={(goal) => { setData((current) => ({ ...current, goals: [...current.goals, goal] })); setToast("Savings goal created"); }} onContribute={(id, amount) => { setData((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, saved: goal.saved + amount } : goal) })); setToast("Savings contribution added"); }} onDelete={(goal) => { if (window.confirm(`Delete the “${goal.name}” savings goal?`)) { setData((current) => ({ ...current, goals: current.goals.filter((item) => item.id !== goal.id) })); setToast("Savings goal deleted"); } }} />}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </main>
-      {showForm && <TransactionForm initialValue={editing} onSave={editing ? updateTransaction : addTransaction} onClose={() => { setShowForm(false); setEditing(null); }} />}
-      {toast && <div className="toast-message" role="status">{toast}</div>}
+      <AnimatePresence>
+        {showForm && <TransactionForm initialValue={editing} onSave={editing ? updateTransaction : addTransaction} onClose={() => { setShowForm(false); setEditing(null); }} />}
+      </AnimatePresence>
+      <AnimatePresence>{toast && <motion.div className="toast-message" role="status" initial={{ opacity: 0, y: 12, x: "-50%" }} animate={{ opacity: 1, y: 0, x: "-50%" }} exit={{ opacity: 0, y: 8, x: "-50%" }} transition={{ duration: 0.18 }}>{toast}</motion.div>}</AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { motion } from "framer-motion";
 import { CATEGORIES, todayISO } from "../utils/finance.js";
 
 export default function TransactionForm({ initialValue, onSave, onClose }) {
@@ -25,8 +26,8 @@ export default function TransactionForm({ initialValue, onSave, onClose }) {
   };
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title">
+    <motion.div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+      <motion.section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title" initial={{ opacity: 0, y: 12, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.99 }} transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}>
         <div className="modal-heading">
           <div><span className="eyebrow">YOUR MONEY, YOUR WAY</span><h2 id="transaction-modal-title">{initialValue ? "Edit transaction" : "Add transaction"}</h2></div>
           <button className="icon-button" onClick={onClose} aria-label="Close form"><X size={20} /></button>
@@ -43,7 +44,7 @@ export default function TransactionForm({ initialValue, onSave, onClose }) {
           {error && <p className="form-error field-full" role="alert">{error}</p>}
           <div className="modal-actions field-full"><button type="button" className="button button-quiet" onClick={onClose}>Cancel</button><button type="submit" className="button button-primary">{initialValue ? "Save changes" : "Add transaction"}</button></div>
         </form>
-      </section>
-    </div>
+      </motion.section>
+    </motion.div>
   );
 }

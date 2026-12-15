@@ -11,15 +11,15 @@ export const CATEGORIES = [
 ];
 
 export const CATEGORY_COLORS = {
-  Food: "#8c72ef",
-  Transportation: "#42b7a5",
-  Shopping: "#f4a261",
-  Education: "#5b8def",
-  Entertainment: "#e879a9",
-  "Hostel and Rent": "#ef6f6c",
-  "Mobile Recharge": "#54a9df",
-  Healthcare: "#85b86b",
-  Other: "#9da5b5",
+  Food: "#5f8c72",
+  Transportation: "#7793a4",
+  Shopping: "#b28c65",
+  Education: "#6d83a2",
+  Entertainment: "#a17e8e",
+  "Hostel and Rent": "#a87670",
+  "Mobile Recharge": "#6b9194",
+  Healthcare: "#849267",
+  Other: "#9da39f",
 };
 
 export const formatMoney = (amount) =>

@@ -2,11 +2,12 @@ import {
   BarChart3,
   CircleDollarSign,
   LayoutDashboard,
-  PiggyBank,
+  ShieldCheck,
   ReceiptText,
   Target,
   X,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import brandMark from "../assets/studentspend-mark.svg";
 
 const navItems = [
@@ -30,17 +31,18 @@ export default function Sidebar({ activePage, onNavigate, open, onClose }) {
         <div className="nav-caption">MENU</div>
         <nav className="side-nav" aria-label="Main navigation">
           {navItems.map(({ id, label, icon: Icon }) => (
-            <button key={id} className={`nav-item ${activePage === id ? "active" : ""}`} onClick={() => onNavigate(id)}>
+            <motion.button key={id} className={`nav-item ${activePage === id ? "active" : ""}`} onClick={() => onNavigate(id)} whileTap={{ scale: 0.98 }}>
+              {activePage === id && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: "spring", stiffness: 440, damping: 34 }} />}
               <Icon size={19} strokeWidth={1.9} /><span>{label}</span>
-            </button>
+            </motion.button>
           ))}
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-note">
-            <div className="note-icon"><PiggyBank size={19} /></div>
-            <strong>Small steps add up.</strong>
-            <p>Every rupee you track is a step towards your goals.</p>
-            <div className="note-spark">✦ &nbsp; Keep it up!</div>
+            <div className="note-icon"><ShieldCheck size={18} /></div>
+            <strong>Private by default</strong>
+            <p>Your transactions stay saved in this browser.</p>
+            <div className="note-meta">STORED LOCALLY</div>
           </div>
           <div className="profile-row">
             <div className="avatar">S</div>

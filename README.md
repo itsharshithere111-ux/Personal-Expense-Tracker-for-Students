@@ -29,7 +29,7 @@ The first launch includes sample transactions and savings goals. Use **Add trans
 ```text
 src/
   assets/       Brand artwork
-  components/   Reusable navigation, stat card, and transaction form
+  components/   Vertical animated PillNav, stat card, and transaction form
   pages/        Dashboard, transactions, budgets, goals, and analytics views
   styles/       Shared responsive styles and theme variables
   utils/        Finance calculations, categories, demo data, and LocalStorage

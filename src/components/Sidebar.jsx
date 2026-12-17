@@ -7,15 +7,15 @@ import {
   Target,
   X,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import brandMark from "../assets/studentspend-mark.svg";
+import PillNav from "./PillNav.jsx";
 
 const navItems = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "transactions", label: "Transactions", icon: ReceiptText },
-  { id: "budgets", label: "Budgets", icon: CircleDollarSign },
-  { id: "analytics", label: "Analytics", icon: BarChart3 },
-  { id: "goals", label: "Savings goals", icon: Target },
+  { href: "dashboard", label: "Dashboard", icon: <LayoutDashboard size={19} strokeWidth={1.9} /> },
+  { href: "transactions", label: "Transactions", icon: <ReceiptText size={19} strokeWidth={1.9} /> },
+  { href: "budgets", label: "Budgets", icon: <CircleDollarSign size={19} strokeWidth={1.9} /> },
+  { href: "analytics", label: "Analytics", icon: <BarChart3 size={19} strokeWidth={1.9} /> },
+  { href: "goals", label: "Savings goals", icon: <Target size={19} strokeWidth={1.9} /> },
 ];
 
 export default function Sidebar({ activePage, onNavigate, open, onClose }) {
@@ -29,14 +29,7 @@ export default function Sidebar({ activePage, onNavigate, open, onClose }) {
           <button className="icon-button mobile-close" onClick={onClose} aria-label="Close navigation"><X size={19} /></button>
         </div>
         <div className="nav-caption">MENU</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          {navItems.map(({ id, label, icon: Icon }) => (
-            <motion.button key={id} className={`nav-item ${activePage === id ? "active" : ""}`} onClick={() => onNavigate(id)} whileTap={{ scale: 0.98 }}>
-              {activePage === id && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: "spring", stiffness: 440, damping: 34 }} />}
-              <Icon size={19} strokeWidth={1.9} /><span>{label}</span>
-            </motion.button>
-          ))}
-        </nav>
+        <PillNav items={navItems} activeHref={activePage} onItemClick={(item) => onNavigate(item.href)} ariaLabel="Main navigation" />
         <div className="sidebar-bottom">
           <div className="sidebar-note">
             <div className="note-icon"><ShieldCheck size={18} /></div>
